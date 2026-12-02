@@ -1,0 +1,111 @@
+/* KyteAds — bộ hiệu ứng thêm 02/12/2026 (hieu-ung.css + hieu-ung.js).
+   Muốn tắt toàn bộ: bỏ 2 dòng nạp hieu-ung.* trong build.py rồi dựng lại.
+   Nội dung luôn có trong HTML; chỉ ẩn để "hiện dần" khi JS chạy được. */
+
+/* 1. Hiện dần khi cuộn tới */
+.hu{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:var(--tre-hu,0s);will-change:opacity,transform}
+.hu.hu-zoom{transform:scale(.95)}
+.hu.hu-trai{transform:translateX(-32px)}
+.hu.da-hien{opacity:1;transform:none}
+@media print{.hu{opacity:1!important;transform:none!important}}
+
+/* 2. Vạch xanh trước dòng tiêu đề nhỏ tự kéo dài */
+.js .eyebrow::before{transform:scaleX(0);transform-origin:left center;transition:transform .7s cubic-bezier(.2,.8,.2,1) .15s}
+.js .eyebrow.da-hien::before{transform:none}
+
+/* 3. Chữ xanh ở tiêu đề trang chủ: ánh sáng lướt qua */
+.hero h1 .xanh{background:linear-gradient(90deg,var(--gio-dam) 0%,var(--gio) 30%,var(--troi) 50%,var(--gio) 70%,var(--gio-dam) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:anh-chu 7s ease-in-out infinite}
+@keyframes anh-chu{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+
+/* 4. Nút chính ở đầu trang: nhịp sáng nhẹ để mắt dừng lại */
+.hero .ctas .btn-nang{animation:nhip 2.8s ease-in-out 3s infinite}
+.hero .ctas .btn-nang:hover{animation:none}
+@keyframes nhip{0%,100%{box-shadow:0 6px 0 -2px #E08A00,0 0 0 0 rgba(255,164,27,.5)}60%{box-shadow:0 6px 0 -2px #E08A00,0 0 0 14px rgba(255,164,27,0)}}
+
+/* 5. Menu: gạch chân trượt ra */
+@media (min-width:1001px){
+  .nav a:not(.btn){position:relative}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--gio);transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
+  .nav a:not(.btn):hover::after,.nav a:not(.btn)[aria-current="page"]::after{transform:scaleX(1)}
+}
+
+/* 6. Thẻ: vệt sáng chạy theo chuột + viền sáng */
+.sang{position:relative;isolation:isolate;transition:border-color .25s,transform .25s,box-shadow .25s}
+.sang::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(11,143,224,.13),transparent 65%);opacity:0;transition:opacity .3s}
+.sang:hover::before{opacity:1}
+.sang:hover{border-color:#9CC9EA}
+.post.sang:hover{transform:translateY(-4px)}
+
+/* 7. Dải 3 nền tảng: vạch màu dày lên, chữ "xem" có mũi tên */
+@media (min-width:641px){
+  .nen-tang a::before{transition:height .25s ease}
+  .nen-tang a:hover::before{height:7px}
+  .nen-tang a{transition:background .2s,transform .25s}
+  .nen-tang a:hover .xem{letter-spacing:.01em}
+}
+.nen-tang .xem{transition:letter-spacing .25s,color .2s}
+.nen-tang a:hover .xem{color:var(--gio)}
+
+/* 8. Quy trình: sợi dây tự vẽ, số bước nảy lên lần lượt */
+.js .steps::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.6s cubic-bezier(.6,0,.2,1) .2s}
+.js .steps.da-hien::before{transform:none}
+.js .steps:not(.da-hien) li::before{opacity:0}
+.js .steps.da-hien li::before{animation:nay .6s cubic-bezier(.2,.9,.3,1.4) both}
+.js .steps.da-hien li:nth-child(2)::before{animation-delay:.35s}
+.js .steps.da-hien li:nth-child(3)::before{animation-delay:.7s}
+.js .steps.da-hien li:nth-child(4)::before{animation-delay:1.05s}
+.js .steps.da-hien li:nth-child(5)::before{animation-delay:1.4s}
+@keyframes nay{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+
+/* 9. Tờ hóa đơn: bay nhẹ, con dấu "đóng" xuống khi cuộn tới */
+@media (min-width:641px){
+  .to-hd{animation:bay-hd 7s ease-in-out infinite}
+  @keyframes bay-hd{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-.4deg) translateY(-8px)}}
+}
+.js .to-hd:not(.da-hien) .dau-moc{opacity:0}
+.js .to-hd.da-hien .dau-moc{animation:dong-dau .55s cubic-bezier(.3,1.4,.5,1) .5s both}
+@keyframes dong-dau{0%{opacity:0;transform:rotate(-8deg) scale(2.4)}60%{opacity:.95;transform:rotate(-8deg) scale(.9)}100%{opacity:.85;transform:rotate(-8deg) scale(1)}}
+
+/* 10. Dải kêu gọi cuối trang: nền xanh trôi chậm, cánh diều bay */
+.cta-band{background-size:220% 220%;animation:troi-mau 14s ease-in-out infinite}
+@keyframes troi-mau{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.cta-band::after{animation:dieu-bay 8s ease-in-out infinite}
+@keyframes dieu-bay{0%,100%{transform:rotate(20deg) translate(0,0)}50%{transform:rotate(12deg) translate(-14px,12px)}}
+
+/* 11. Phần "đêm 23:07": sao lấp lánh */
+section.dem::before{animation:lap-lanh 3.5s ease-in-out infinite alternate}
+@keyframes lap-lanh{from{opacity:.45}to{opacity:1}}
+
+/* 12. Đầu các trang dịch vụ: hai đám mây mờ trôi */
+.page-hero{position:relative;overflow:hidden;isolation:isolate}
+.page-hero::before,.page-hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(40px);pointer-events:none}
+.page-hero::before{width:340px;height:340px;right:-80px;top:-120px;background:rgba(92,200,250,.35);animation:may-troi 16s ease-in-out infinite}
+.page-hero::after{width:260px;height:260px;right:22%;bottom:-150px;background:rgba(255,164,27,.16);animation:may-troi 20s ease-in-out -6s infinite reverse}
+@keyframes may-troi{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+
+/* 13. Bảng phí, câu hỏi, danh sách dịch vụ */
+tbody tr td{transition:background .2s}
+tbody tr:hover td{background:#F2F9FF}
+.faq details{transition:border-color .2s,box-shadow .25s}
+.faq details:hover{box-shadow:0 8px 22px rgba(10,94,156,.08)}
+.faq details[open] > :not(summary){animation:len .4s cubic-bezier(.2,.8,.2,1) both}
+.dv-list a{transition:padding .25s ease}
+.dv-list a:hover{padding-left:8px}
+
+/* 14. Ba đốt tre người sáng lập: lắc nhẹ khi rê chuột */
+.founder:hover .dot-tre{animation:lac .6s ease}
+@keyframes lac{0%,100%{transform:rotate(-35deg)}30%{transform:rotate(-22deg)}60%{transform:rotate(-42deg)}}
+
+/* 15. Nút lên đầu trang hình cánh diều (máy tính) */
+.len-dau{position:fixed;right:22px;bottom:24px;z-index:25;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#fff;box-shadow:0 10px 26px rgba(10,94,156,.22);display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s}
+.len-dau.hien{opacity:1;transform:none;pointer-events:auto}
+.len-dau:hover{transform:translateY(-4px)}
+.len-dau:hover svg{animation:luon 1.2s ease-in-out infinite}
+.len-dau svg{width:26px;height:30px;transform-origin:50% 100%}
+@media (max-width:640px){.len-dau{display:none}}
+
+/* Ai bật "giảm chuyển động" trên máy: không ẩn, không chạy hiệu ứng */
+@media (prefers-reduced-motion:reduce){
+  .hu{opacity:1!important;transform:none!important}
+  .hero h1 .xanh{-webkit-text-fill-color:currentColor;background:none}
+}
