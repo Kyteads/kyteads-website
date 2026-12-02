@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="320" height="320" role="img" aria-label="Biểu tượng KyteAds"><g transform="translate(36 2) scale(0.95) rotate(20 18 24)">
+  <path d="M18 0 L36 22 L18 28 Z" fill="#0B8FE0"/>
+  <path d="M36 22 L18 48 L18 28 Z" fill="#FFA41B"/>
+  <path d="M18 48 L0 22 L18 28 Z" fill="#22C55E"/>
+  <path d="M0 22 L18 0 L18 28 Z" fill="#5CC8FA"/>
+  <path d="M18 0 V48 M0 22 L36 22" stroke="#FFFFFF" stroke-width="1.2" opacity="0.7"/></g>
+  <path d="M46 47 C 40 56 30 54 24 61 S 12 72 3 76" fill="none" stroke="#0A5E9C" stroke-width="2.2" stroke-linecap="round"/>
+  <g transform="rotate(-40 39 54)">
+  <rect x="35.75" y="47" width="6.5" height="14" rx="2.3" fill="#A3E635"/>
+  <rect x="35.15" y="48.2" width="7.7" height="1.8" rx="0.9" fill="#15803D"/>
+  <rect x="35.15" y="58" width="7.7" height="1.8" rx="0.9" fill="#15803D"/></g><g transform="rotate(-45 25.5 60)">
+  <rect x="22.25" y="53" width="6.5" height="14" rx="2.3" fill="#4ADE80"/>
+  <rect x="21.65" y="54.2" width="7.7" height="1.8" rx="0.9" fill="#15803D"/>
+  <rect x="21.65" y="64" width="7.7" height="1.8" rx="0.9" fill="#15803D"/></g><g transform="rotate(-35 13 70)">
+  <rect x="9.75" y="63" width="6.5" height="14" rx="2.3" fill="#22C55E"/>
+  <rect x="9.15" y="64.2" width="7.7" height="1.8" rx="0.9" fill="#15803D"/>
+  <rect x="9.15" y="74" width="7.7" height="1.8" rx="0.9" fill="#15803D"/></g></svg>
