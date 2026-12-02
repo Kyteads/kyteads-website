@@ -1,106 +1,145 @@
-/* KyteAds — bộ hiệu ứng thêm 02/12/2026 (hieu-ung.css + hieu-ung.js).
-   Muốn tắt toàn bộ: bỏ 2 dòng nạp hieu-ung.* trong build.py rồi dựng lại.
+/* KyteAds — bộ hiệu ứng, bản 2 (03/12/2026): chậm hơn, mượt hơn, mắt dồn vào con số.
+   Đi cùng hieu-ung.js. Muốn tắt toàn bộ: bỏ 2 dòng nạp hieu-ung.* trong build.py rồi dựng lại.
    Nội dung luôn có trong HTML; chỉ ẩn để "hiện dần" khi JS chạy được. */
+:root{--em:cubic-bezier(.22,.61,.36,1);--em-mem:cubic-bezier(.16,1,.3,1)}
 
-/* 1. Hiện dần khi cuộn tới */
-.hu{opacity:0;transform:translateY(26px);transition:opacity .75s cubic-bezier(.2,.8,.2,1),transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:var(--tre-hu,0s);will-change:opacity,transform}
-.hu.hu-zoom{transform:scale(.95)}
-.hu.hu-trai{transform:translateX(-32px)}
-.hu.da-hien{opacity:1;transform:none}
+/* 0. Làm chậm các chuyển động có sẵn ở trang chủ */
+.js .day .soi{animation-duration:3.2s}
+.js .day .canh{animation:baylen 2.2s var(--em-mem) both,luon 9s ease-in-out 2.2s infinite}
+.js .day > g:nth-of-type(1) .dot-tre{animation-delay:1.8s}.js .day > g:nth-of-type(2) .dot-tre{animation-delay:2.4s}.js .day > g:nth-of-type(3) .dot-tre{animation-delay:3s}
+.js .day .dot-tre{animation-duration:.9s}
+.js .vi-dem .bao{animation:bao 1s var(--em-mem) 3.6s both}
+.c1{animation-duration:70s}.c2{animation-duration:90s}
+.js .dau-panel:not([hidden]) li{animation-duration:.8s;animation-timing-function:var(--em-mem)}
+.js .dau-panel:not([hidden]) li:nth-child(2){animation-delay:.14s}.js .dau-panel:not([hidden]) li:nth-child(3){animation-delay:.28s}
+.btn{transition:transform .35s var(--em),box-shadow .35s var(--em),background .35s var(--em),border-color .35s var(--em),color .35s var(--em)}
+.btn-nang:hover::after{animation:shine 1.3s var(--em)}
+.card.lift{transition:transform .5s var(--em),box-shadow .5s var(--em)}
+.dau-tabs button{transition:background .4s var(--em),color .4s var(--em),border-color .4s var(--em),transform .4s var(--em)}
+.demo .vach i{transition:width 1.6s var(--em-mem)}
+
+/* 1. Hiện dần khi cuộn tới: chậm, quãng ngắn, dừng êm */
+.js .hu.hu{opacity:0;transform:translateY(18px);transition:opacity 1.2s var(--em),transform 1.4s var(--em-mem);transition-delay:var(--tre-hu,0s);will-change:opacity,transform}
+.js .hu.hu.hu-zoom{transform:scale(.97)}
+.js .hu.hu.hu-trai{transform:translateX(-22px)}
+.js .hu.hu.da-hien{opacity:1;transform:none}
 @media print{.hu{opacity:1!important;transform:none!important}}
 
 /* 2. Vạch xanh trước dòng tiêu đề nhỏ tự kéo dài */
-.js .eyebrow::before{transform:scaleX(0);transform-origin:left center;transition:transform .7s cubic-bezier(.2,.8,.2,1) .15s}
+.js .eyebrow::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.3s var(--em-mem) .3s}
 .js .eyebrow.da-hien::before{transform:none}
 
-/* 3. Chữ xanh ở tiêu đề trang chủ: ánh sáng lướt qua */
-.hero h1 .xanh{background:linear-gradient(90deg,var(--gio-dam) 0%,var(--gio) 30%,var(--troi) 50%,var(--gio) 70%,var(--gio-dam) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:anh-chu 7s ease-in-out infinite}
+/* 3. Chữ xanh ở tiêu đề trang chủ: ánh sáng lướt rất chậm */
+.hero h1 .xanh{background:linear-gradient(90deg,var(--gio-dam) 0%,var(--gio) 30%,var(--troi) 50%,var(--gio) 70%,var(--gio-dam) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:anh-chu 12s ease-in-out infinite}
 @keyframes anh-chu{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 
-/* 4. Nút chính ở đầu trang: nhịp sáng nhẹ để mắt dừng lại */
-.hero .ctas .btn-nang{animation:nhip 2.8s ease-in-out 3s infinite}
+/* 4. Nút chính ở đầu trang: nhịp sáng thở chậm */
+.hero .ctas .btn-nang{animation:nhip 4.2s ease-in-out 4s infinite}
 .hero .ctas .btn-nang:hover{animation:none}
-@keyframes nhip{0%,100%{box-shadow:0 6px 0 -2px #E08A00,0 0 0 0 rgba(255,164,27,.5)}60%{box-shadow:0 6px 0 -2px #E08A00,0 0 0 14px rgba(255,164,27,0)}}
+@keyframes nhip{0%,100%{box-shadow:0 6px 0 -2px #E08A00,0 0 0 0 rgba(255,164,27,.38)}55%{box-shadow:0 6px 0 -2px #E08A00,0 0 0 16px rgba(255,164,27,0)}}
 
 /* 5. Menu: gạch chân trượt ra */
 @media (min-width:1001px){
   .nav a:not(.btn){position:relative}
-  .nav a:not(.btn)::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--gio);transform:scaleX(0);transform-origin:center;transition:transform .25s ease}
+  .nav a:not(.btn)::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--gio);transform:scaleX(0);transform-origin:center;transition:transform .45s var(--em)}
   .nav a:not(.btn):hover::after,.nav a:not(.btn)[aria-current="page"]::after{transform:scaleX(1)}
 }
 
-/* 6. Thẻ: vệt sáng chạy theo chuột + viền sáng */
-.sang{position:relative;isolation:isolate;transition:border-color .25s,transform .25s,box-shadow .25s}
-.sang::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(11,143,224,.13),transparent 65%);opacity:0;transition:opacity .3s}
+/* 6. Thẻ: vệt sáng theo chuột + viền sáng, chậm và mềm */
+.sang{position:relative;isolation:isolate;transition:border-color .5s var(--em),transform .5s var(--em),box-shadow .5s var(--em)}
+.sang::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(11,143,224,.11),transparent 68%);opacity:0;transition:opacity .6s var(--em)}
 .sang:hover::before{opacity:1}
-.sang:hover{border-color:#9CC9EA}
-.post.sang:hover{transform:translateY(-4px)}
+.sang:hover{border-color:#A9D2EE}
+.post.sang:hover{transform:translateY(-3px)}
 
-/* 7. Dải 3 nền tảng: vạch màu dày lên, chữ "xem" có mũi tên */
+/* 7. Dải 3 nền tảng */
 @media (min-width:641px){
-  .nen-tang a::before{transition:height .25s ease}
+  .nen-tang a::before{transition:height .5s var(--em)}
   .nen-tang a:hover::before{height:7px}
-  .nen-tang a{transition:background .2s,transform .25s}
-  .nen-tang a:hover .xem{letter-spacing:.01em}
+  .nen-tang a{transition:background .4s var(--em)}
 }
-.nen-tang .xem{transition:letter-spacing .25s,color .2s}
+.nen-tang .xem{transition:color .4s var(--em)}
 .nen-tang a:hover .xem{color:var(--gio)}
 
-/* 8. Quy trình: sợi dây tự vẽ, số bước nảy lên lần lượt */
-.js .steps::before{transform:scaleX(0);transform-origin:left center;transition:transform 1.6s cubic-bezier(.6,0,.2,1) .2s}
+/* 8. CON SỐ — chỗ mắt cần dừng lại */
+.so-chot{animation:so-chot 2.4s var(--em) both}
+@keyframes so-chot{0%{text-shadow:0 0 0 rgba(11,143,224,0)}35%{text-shadow:0 0 22px rgba(11,143,224,.42)}100%{text-shadow:0 0 0 rgba(11,143,224,0)}}
+.vi-dem .so-chot,.demo .so-chot{animation-name:so-chot-dem}
+@keyframes so-chot-dem{0%{text-shadow:0 0 0 rgba(123,227,164,0)}35%{text-shadow:0 0 24px rgba(123,227,164,.55)}100%{text-shadow:0 0 0 rgba(123,227,164,0)}}
+.nen-tang .phi b{display:inline-block}
+.nen-tang .phi b.so-chot{animation:so-chot 2.4s var(--em) both,nhun 1.4s var(--em-mem) both}
+@keyframes nhun{0%{transform:scale(1)}40%{transform:scale(1.14)}100%{transform:scale(1)}}
+/* Ví đầu trang: tiền chạy thật chậm theo quảng cáo, có nhãn trừ tiền bay lên */
+.vi-dem .so{position:relative}
+.bay-so{position:absolute;right:20px;top:46px;font-size:12px;font-weight:700;color:#9CC4E4;background:rgba(255,255,255,.08);border-radius:99px;padding:3px 9px;pointer-events:none;white-space:nowrap;animation:bay-so 2.8s var(--em) both}
+.bay-so i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+@keyframes bay-so{0%{opacity:0;transform:translateY(8px)}18%{opacity:1;transform:none}70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.vi-dem .acc b{transition:color .9s var(--em)}
+.vi-dem .acc b.nhay{color:#7BE3A4}
+
+/* 9. Quy trình: sợi dây vẽ chậm, số bước hiện lần lượt */
+.js .steps::before{transform:scaleX(0);transform-origin:left center;transition:transform 3s var(--em) .3s}
 .js .steps.da-hien::before{transform:none}
 .js .steps:not(.da-hien) li::before{opacity:0}
-.js .steps.da-hien li::before{animation:nay .6s cubic-bezier(.2,.9,.3,1.4) both}
-.js .steps.da-hien li:nth-child(2)::before{animation-delay:.35s}
-.js .steps.da-hien li:nth-child(3)::before{animation-delay:.7s}
-.js .steps.da-hien li:nth-child(4)::before{animation-delay:1.05s}
-.js .steps.da-hien li:nth-child(5)::before{animation-delay:1.4s}
-@keyframes nay{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+.js .steps.da-hien li::before{animation:nay 1s var(--em-mem) .2s both}
+.js .steps.da-hien li:nth-child(2)::before{animation-delay:.9s}
+.js .steps.da-hien li:nth-child(3)::before{animation-delay:1.6s}
+.js .steps.da-hien li:nth-child(4)::before{animation-delay:2.3s}
+.js .steps.da-hien li:nth-child(5)::before{animation-delay:3s}
+@keyframes nay{0%{opacity:0;transform:scale(.6)}100%{opacity:1;transform:none}}
 
-/* 9. Tờ hóa đơn: bay nhẹ, con dấu "đóng" xuống khi cuộn tới */
+/* 10. Tờ hóa đơn: bay nhẹ, số tiền chạy, con dấu đóng sau cùng */
 @media (min-width:641px){
-  .to-hd{animation:bay-hd 7s ease-in-out infinite}
-  @keyframes bay-hd{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-.4deg) translateY(-8px)}}
+  .to-hd{animation:bay-hd 10s ease-in-out infinite}
+  @keyframes bay-hd{0%,100%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(-.6deg) translateY(-6px)}}
 }
 .js .to-hd:not(.da-hien) .dau-moc{opacity:0}
-.js .to-hd.da-hien .dau-moc{animation:dong-dau .55s cubic-bezier(.3,1.4,.5,1) .5s both}
-@keyframes dong-dau{0%{opacity:0;transform:rotate(-8deg) scale(2.4)}60%{opacity:.95;transform:rotate(-8deg) scale(.9)}100%{opacity:.85;transform:rotate(-8deg) scale(1)}}
+.js .to-hd.da-hien .dau-moc{animation:dong-dau 1s var(--em-mem) 3.4s both}
+@keyframes dong-dau{0%{opacity:0;transform:rotate(-8deg) scale(1.7)}100%{opacity:.85;transform:rotate(-8deg) scale(1)}}
 
-/* 10. Dải kêu gọi cuối trang: nền xanh trôi chậm, cánh diều bay */
-.cta-band{background-size:220% 220%;animation:troi-mau 14s ease-in-out infinite}
+/* 11. Dải kêu gọi cuối trang */
+.cta-band{background-size:220% 220%;animation:troi-mau 22s ease-in-out infinite}
 @keyframes troi-mau{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-.cta-band::after{animation:dieu-bay 8s ease-in-out infinite}
-@keyframes dieu-bay{0%,100%{transform:rotate(20deg) translate(0,0)}50%{transform:rotate(12deg) translate(-14px,12px)}}
+.cta-band::after{animation:dieu-bay 12s ease-in-out infinite}
+@keyframes dieu-bay{0%,100%{transform:rotate(20deg) translate(0,0)}50%{transform:rotate(14deg) translate(-10px,10px)}}
 
-/* 11. Phần "đêm 23:07": sao lấp lánh */
-section.dem::before{animation:lap-lanh 3.5s ease-in-out infinite alternate}
-@keyframes lap-lanh{from{opacity:.45}to{opacity:1}}
+/* 12. Phần "đêm 23:07": sao lấp lánh chậm */
+section.dem::before{animation:lap-lanh 6s ease-in-out infinite alternate}
+@keyframes lap-lanh{from{opacity:.5}to{opacity:1}}
 
-/* 12. Đầu các trang dịch vụ: hai đám mây mờ trôi */
+/* 13. Đầu các trang dịch vụ: mây mờ trôi */
 .page-hero{position:relative;overflow:hidden;isolation:isolate}
-.page-hero::before,.page-hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(40px);pointer-events:none}
-.page-hero::before{width:340px;height:340px;right:-80px;top:-120px;background:rgba(92,200,250,.35);animation:may-troi 16s ease-in-out infinite}
-.page-hero::after{width:260px;height:260px;right:22%;bottom:-150px;background:rgba(255,164,27,.16);animation:may-troi 20s ease-in-out -6s infinite reverse}
-@keyframes may-troi{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,30px)}}
+.page-hero::before,.page-hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(44px);pointer-events:none}
+.page-hero::before{width:340px;height:340px;right:-80px;top:-120px;background:rgba(92,200,250,.32);animation:may-troi 28s ease-in-out infinite}
+.page-hero::after{width:260px;height:260px;right:22%;bottom:-150px;background:rgba(255,164,27,.14);animation:may-troi 34s ease-in-out -8s infinite reverse}
+@keyframes may-troi{0%,100%{transform:translate(0,0)}50%{transform:translate(-34px,24px)}}
 
-/* 13. Bảng phí, câu hỏi, danh sách dịch vụ */
-tbody tr td{transition:background .2s}
+/* 14. Bảng, câu hỏi, danh sách */
+tbody tr td{transition:background .45s var(--em)}
 tbody tr:hover td{background:#F2F9FF}
-.faq details{transition:border-color .2s,box-shadow .25s}
-.faq details:hover{box-shadow:0 8px 22px rgba(10,94,156,.08)}
-.faq details[open] > :not(summary){animation:len .4s cubic-bezier(.2,.8,.2,1) both}
-.dv-list a{transition:padding .25s ease}
+.faq details{transition:border-color .45s var(--em),box-shadow .5s var(--em)}
+.faq details:hover{box-shadow:0 8px 22px rgba(10,94,156,.07)}
+.faq details[open] > :not(summary){animation:len .7s var(--em-mem) both}
+.dv-list a{transition:padding .5s var(--em)}
 .dv-list a:hover{padding-left:8px}
+.founder:hover .dot-tre{animation:lac 1s var(--em)}
+@keyframes lac{0%,100%{transform:rotate(-35deg)}35%{transform:rotate(-26deg)}70%{transform:rotate(-40deg)}}
 
-/* 14. Ba đốt tre người sáng lập: lắc nhẹ khi rê chuột */
-.founder:hover .dot-tre{animation:lac .6s ease}
-@keyframes lac{0%,100%{transform:rotate(-35deg)}30%{transform:rotate(-22deg)}60%{transform:rotate(-42deg)}}
+/* 15. Ảnh thật: phóng nhẹ khi rê chuột, bấm để xem lớn */
+.anh-that img,.anh-lop img,.nguoi-anh.co-anh img{transition:transform 1.6s var(--em)}
+.anh-that figure:hover img,.anh-lop figure:hover img,.nguoi-anh.co-anh:hover img{transform:scale(1.04)}
+.xem-lon{position:fixed;inset:0;z-index:60;background:rgba(6,42,71,.86);display:grid;place-items:center;align-content:center;padding:24px;opacity:0;transition:opacity .5s var(--em);cursor:zoom-out}
+.xem-lon.mo{opacity:1}
+.xem-lon img{max-width:min(1100px,100%);max-height:84vh;width:auto;height:auto;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.45);transform:scale(.96);transition:transform .7s var(--em-mem)}
+.xem-lon.mo img{transform:none}
+.xem-lon p{color:#E6F3FD;font-size:15px;margin-top:12px;text-align:center}
+.co-xem-lon img{cursor:zoom-in}
 
-/* 15. Nút lên đầu trang hình cánh diều (máy tính) */
-.len-dau{position:fixed;right:22px;bottom:24px;z-index:25;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#fff;box-shadow:0 10px 26px rgba(10,94,156,.22);display:grid;place-items:center;opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .3s,transform .3s}
+/* 16. Nút lên đầu trang hình cánh diều (máy tính) */
+.len-dau{position:fixed;right:22px;bottom:24px;z-index:25;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:#fff;box-shadow:0 10px 26px rgba(10,94,156,.22);display:grid;place-items:center;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .6s var(--em),transform .6s var(--em)}
 .len-dau.hien{opacity:1;transform:none;pointer-events:auto}
 .len-dau:hover{transform:translateY(-4px)}
-.len-dau:hover svg{animation:luon 1.2s ease-in-out infinite}
+.len-dau:hover svg{animation:luon 2.4s ease-in-out infinite}
 .len-dau svg{width:26px;height:30px;transform-origin:50% 100%}
 @media (max-width:640px){.len-dau{display:none}}
 
