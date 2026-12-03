@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Thuê tài khoản quảng cáo có hóa đơn VAT, nạp 24/7 | KyteAds</title>
 <meta name="description" content="Tài khoản quảng cáo Google, Facebook, TikTok cho doanh nghiệp: không đặt cọc, phí từ 2% chi tiêu thật, hóa đơn GTGT mỗi tháng, tự nạp tiền 24/7.">
 <link rel="canonical" href="https://kyteads.com/">
@@ -11,10 +13,11 @@
 <meta property="og:url" content="https://kyteads.com/"><meta property="og:image" content="https://kyteads.com/assets/og-kyteads.png"><meta property="og:locale" content="vi_VN">
 <meta name="theme-color" content="#0B8FE0">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/assets/style.css">
-<link rel="stylesheet" href="/assets/hieu-ung.css">
+<link rel="preload" href="/assets/phong/bvp-vietnamese-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/phong/bvp-latin-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/phong/bvp-vietnamese-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/phong/bvp-latin-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/kyteads.css?v=61cdc690">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "KyteAds", "legalName": "Công ty TNHH Công nghệ KyteAds (dự kiến)", "url": "https://kyteads.com/", "logo": "https://kyteads.com/assets/kyteads-logo.svg", "slogan": "Lên như diều", "founder": {"@type": "Person", "name": "Vũ Đăng Hiệp"}}</script>
 </head>
 <body>
@@ -30,10 +33,10 @@
     <span class="eyebrow">Tài khoản quảng cáo cho doanh nghiệp</span>
     <h1>Quảng cáo đang ra đơn thì <span class="xanh">không được dừng vì hết tiền</span></h1>
     <ul class="noi-dau">
-      <li>Tài khoản Google bị tạm ngưng mà không biết lý do, không ai hỗ trợ kháng nghị, tạo tài khoản mới thì bị tạm ngưng liên đới.</li>
-      <li>Tài khoản Facebook tự tạo, đến khi quyết toán thuế thì chi phí không được chấp nhận vì phải kê khai thuế nhà thầu.</li>
-      <li>Nhân sự tự tạo tài khoản, chạy một thời gian rồi mang luôn tài khoản đi, không đòi lại được.</li>
-      <li>Làm thẻ mất cả buổi sáng, mỗi lần làm thẻ là thêm một lần quản lý thẻ dễ thất thoát.</li>
+      <li>Tài khoản Google bị tạm ngưng mà không rõ lý do, không ai hỗ trợ kháng nghị, tạo tài khoản mới lại bị tạm ngưng liên đới.</li>
+      <li>Tự tạo tài khoản Facebook, đến kỳ quyết toán thuế thì chi phí quảng cáo không được chấp nhận vì chưa kê khai thuế nhà thầu.</li>
+      <li>Nhân viên tự tạo tài khoản, chạy một thời gian rồi nghỉ, mang luôn tài khoản đi, công ty không đòi lại được.</li>
+      <li>Làm thẻ mất cả buổi sáng. Thêm một chiếc thẻ là thêm một chỗ phải quản lý, dễ thất thoát.</li>
     </ul>
     <p class="lead">Đội marketing tự nạp tiền lúc nào cũng được, kể cả 11 giờ đêm. Cuối tháng kế toán nhận một hóa đơn GTGT và một bảng đối soát. Không đặt cọc, phí tính trên tiền quảng cáo đã chi thật.</p>
     <div class="ctas"><a class="btn btn-nang" href="/lien-he/">Nhận bảng phí qua Zalo</a><a class="btn btn-vien" href="/bang-phi/">Xem bảng phí</a></div>
@@ -72,13 +75,13 @@
   <div class="head"><h2>Chạy quảng cáo, ai cũng từng gặp mấy cảnh này</h2><p class="lead">Sản phẩm vẫn tốt, mẫu quảng cáo vẫn thắng. Thứ làm chiến dịch đứng lại thường là tiền, tài khoản, chứng từ và quyền kiểm soát. Chọn đúng chuyện của anh/chị.</p></div>
   <div class="dau" data-tabs>
     <div class="dau-tabs" role="tablist" aria-label="Nhóm vấn đề"><button type="button" role="tab" id="t-tien" aria-controls="p-tien" aria-selected="true">Tiền quảng cáo</button><button type="button" role="tab" id="t-tai-khoan" aria-controls="p-tai-khoan" aria-selected="false">Tài khoản</button><button type="button" role="tab" id="t-chung-tu" aria-controls="p-chung-tu" aria-selected="false">Hóa đơn, thuế</button><button type="button" role="tab" id="t-kiem-soat" aria-controls="p-kiem-soat" aria-selected="false">Quyền kiểm soát</button></div>
-    <div class="dau-panel" role="tabpanel" id="p-tien" aria-labelledby="t-tien"><h3 class="dau-ten">Tiền quảng cáo</h3><ul class="dau-list"><li><p class="van-de">23 giờ, chiến dịch đang ra đơn thì tài khoản hết tiền. Người nạp hộ đã tắt máy.</p><p class="cach">Ví nhận tiền cả đêm lẫn ngày lễ. Chuyển khoản xong <b>khoảng một phút</b> là tiền vào ví, anh/chị tự chia cho tài khoản đang cần.</p></li><li><p class="van-de">Thẻ bị ngân hàng từ chối đúng hôm sale lớn. Gọi được tổng đài thì giờ vàng đã qua.</p><p class="cach">Không dùng thẻ cá nhân. <b>Ví có bao nhiêu, tài khoản chạy bấy nhiêu.</b> Ngân sách lớn thì báo trước để nâng hạn mức.</p></li><li><p class="van-de">Tài khoản mới bị giới hạn chi mỗi ngày. Mẫu quảng cáo đang thắng mà không tăng tiền được.</p><p class="cach">Tài khoản trong hệ thống agency thường không phải chờ đủ tuổi mới được tăng. <b>Mức chi cụ thể KyteAds báo trước khi anh/chị nạp.</b></p></li></ul></div><div class="dau-panel" role="tabpanel" id="p-tai-khoan" aria-labelledby="t-tai-khoan"><h3 class="dau-ten">Tài khoản</h3><ul class="dau-list"><li><p class="van-de">Sáng mở máy thấy dòng đỏ: tài khoản bị tạm ngưng. Không biết mình sai ở đâu.</p><p class="cach">Với kinh nghiệm từ 2016 và đội ngũ support cao cấp dành cho đối tác, KyteAds sẽ đồng hành hỗ trợ anh/chị trong việc <b>kháng nghị tài khoản theo đúng chính sách</b>.</p></li><li><p class="van-de">Quảng cáo bị từ chối, sửa năm lần vẫn bị. Hỏi hỗ trợ chỉ nhận về câu trả lời mẫu.</p><p class="cach">KyteAds sẽ <b>kiểm tra trang đích trước khi triển khai</b>. Nếu gặp từ chối quảng cáo, KyteAds sẽ hỗ trợ tìm lỗi cùng anh/chị.</p></li><li><p class="van-de">Bán mỹ phẩm, thực phẩm chức năng: chạy được vài hôm lại bị gỡ.</p><p class="cach">Giấy phép và nội dung được xem <b>trước khi chạy</b>. Ngành nào không chạy được, KyteAds nói từ đầu, không nhận tiền rồi để đó.</p></li></ul></div><div class="dau-panel" role="tabpanel" id="p-chung-tu" aria-labelledby="t-chung-tu"><h3 class="dau-ten">Hóa đơn, thuế</h3><ul class="dau-list"><li><p class="van-de">Cuối tháng kế toán đòi hóa đơn quảng cáo. Trong tay chỉ có biên lai trừ thẻ.</p><p class="cach">Mỗi tháng <b>một hóa đơn GTGT Việt Nam</b> cho cả Google, Facebook, TikTok, kèm bảng đối soát từng tài khoản.</p></li><li><p class="van-de">Từ 12/10/2026 phải tự kê khai thuế nhà thầu cho Meta. Cả công ty không ai biết làm.</p><p class="cach">Chạy qua KyteAds, anh/chị <b>không phải đăng ký nộp thay hay làm tờ khai</b> cho khoản này. KyteAds là bên mua dịch vụ của Meta.</p></li><li><p class="van-de">Ba nền tảng, ba kiểu chứng từ, năm cái thẻ. Đối soát mất hai ngày công.</p><p class="cach"><b>Một hợp đồng, một ví, một bảng đối soát.</b> Mỗi lần nạp, chia, rút đều có lịch sử để kế toán dò.</p></li></ul></div><div class="dau-panel" role="tabpanel" id="p-kiem-soat" aria-labelledby="t-kiem-soat"><h3 class="dau-ten">Quyền kiểm soát</h3><ul class="dau-list"><li><p class="van-de">Nhân viên chạy quảng cáo nghỉ việc. Tài khoản và dữ liệu đi theo người.</p><p class="cach">Tài khoản thuộc <b>hợp đồng của doanh nghiệp</b>. Chủ doanh nghiệp quyết ai được xem, ai được chạy, rút quyền lúc nào.</p></li><li><p class="van-de">Thuê tài khoản chỗ khác: nạp thì nhanh, muốn rút tiền dư thì bị lờ đi.</p><p class="cach">Không đặt cọc. Tiền chưa chạy <b>rút về tài khoản công ty trong 3 ngày làm việc</b>, không mất phí. Điều này ghi trong hợp đồng.</p></li><li><p class="van-de">Không biết tiền công ty có đang chạy cho Trang riêng của ai không.</p><p class="cach">Doanh nghiệp khai danh sách Trang và website. Chiến dịch chạy ra ngoài danh sách <b>bị tạm dừng và báo ngay</b> cho sếp.</p></li></ul></div>
+    <div class="dau-panel" role="tabpanel" id="p-tien" aria-labelledby="t-tien"><h3 class="dau-ten">Tiền quảng cáo</h3><ul class="dau-list"><li><p class="van-de">23 giờ, chiến dịch đang ra đơn thì tài khoản hết tiền. Người nạp hộ đã tắt máy.</p><p class="cach">Ví nhận tiền cả đêm lẫn ngày lễ. Chuyển khoản xong <b>khoảng một phút</b> là tiền vào ví, anh/chị tự chia cho tài khoản đang cần.</p></li><li><p class="van-de">Thẻ bị ngân hàng từ chối đúng hôm sale lớn. Gọi được tổng đài thì giờ vàng đã qua.</p><p class="cach">Không dùng thẻ cá nhân. <b>Ví có bao nhiêu, tài khoản chạy bấy nhiêu.</b> Ngân sách lớn thì báo trước để nâng hạn mức.</p></li><li><p class="van-de">Tài khoản mới bị giới hạn chi mỗi ngày. Mẫu quảng cáo đang thắng mà không tăng tiền được.</p><p class="cach">Tài khoản trong hệ thống agency thường không phải chờ đủ tuổi mới được tăng. <b>Mức chi cụ thể KyteAds báo trước khi anh/chị nạp.</b></p></li></ul></div><div class="dau-panel" role="tabpanel" id="p-tai-khoan" aria-labelledby="t-tai-khoan"><h3 class="dau-ten">Tài khoản</h3><ul class="dau-list"><li><p class="van-de">Sáng mở máy thấy dòng đỏ: tài khoản bị tạm ngưng. Không biết mình sai ở đâu.</p><p class="cach">Với kinh nghiệm làm Google Ads từ 2016 và kênh hỗ trợ cao cấp dành cho đối tác, KyteAds cùng anh/chị <b>kháng nghị tài khoản theo đúng chính sách</b>.</p></li><li><p class="van-de">Quảng cáo bị từ chối, sửa năm lần vẫn bị. Hỏi hỗ trợ chỉ nhận về câu trả lời mẫu.</p><p class="cach">KyteAds <b>kiểm tra trang đích trước khi chạy</b>. Quảng cáo bị từ chối thì KyteAds cùng anh/chị tìm ra lỗi để sửa.</p></li><li><p class="van-de">Bán mỹ phẩm, thực phẩm chức năng: chạy được vài hôm lại bị gỡ.</p><p class="cach">Giấy phép và nội dung được xem <b>trước khi chạy</b>. Ngành nào không chạy được, KyteAds nói từ đầu, không nhận tiền rồi để đó.</p></li></ul></div><div class="dau-panel" role="tabpanel" id="p-chung-tu" aria-labelledby="t-chung-tu"><h3 class="dau-ten">Hóa đơn, thuế</h3><ul class="dau-list"><li><p class="van-de">Cuối tháng kế toán đòi hóa đơn quảng cáo. Trong tay chỉ có biên lai trừ thẻ.</p><p class="cach">Mỗi tháng <b>một hóa đơn GTGT Việt Nam</b> cho cả Google, Facebook, TikTok, kèm bảng đối soát từng tài khoản.</p></li><li><p class="van-de">Từ 12/10/2026 phải tự kê khai thuế nhà thầu cho Meta. Cả công ty không ai biết làm.</p><p class="cach">Chạy qua KyteAds, anh/chị <b>không phải đăng ký nộp thay hay làm tờ khai</b> cho khoản này. KyteAds là bên mua dịch vụ của Meta.</p></li><li><p class="van-de">Ba nền tảng, ba kiểu chứng từ, năm cái thẻ. Đối soát mất hai ngày công.</p><p class="cach"><b>Một hợp đồng, một ví, một bảng đối soát.</b> Mỗi lần nạp, chia, rút đều có lịch sử để kế toán dò.</p></li></ul></div><div class="dau-panel" role="tabpanel" id="p-kiem-soat" aria-labelledby="t-kiem-soat"><h3 class="dau-ten">Quyền kiểm soát</h3><ul class="dau-list"><li><p class="van-de">Nhân viên chạy quảng cáo nghỉ việc. Tài khoản và dữ liệu đi theo người.</p><p class="cach">Tài khoản thuộc <b>hợp đồng của doanh nghiệp</b>. Chủ doanh nghiệp quyết ai được xem, ai được chạy, rút quyền lúc nào.</p></li><li><p class="van-de">Thuê tài khoản chỗ khác: nạp thì nhanh, muốn rút tiền dư thì bị lờ đi.</p><p class="cach">Không đặt cọc. Tiền chưa chạy <b>rút về tài khoản công ty trong 3 ngày làm việc</b>, không mất phí. Điều này ghi trong hợp đồng.</p></li><li><p class="van-de">Không biết tiền công ty có đang chạy cho Trang riêng của ai không.</p><p class="cach">Doanh nghiệp khai danh sách Trang và website. Chiến dịch chạy ra ngoài danh sách <b>bị tạm dừng và báo ngay</b> cho sếp.</p></li></ul></div>
   </div>
 </div></section>
 
 <section class="blk dem"><div class="wrap split">
   <div style="display:grid;gap:18px"><span class="eyebrow">23:07, chiến dịch đang ra đơn</span><h2>Nạp một lần vào ví, chia cho từng tài khoản khi cần</h2>
-    <p class="lead">Không còn cảnh nhắn tin chờ người nạp hộ. Người được chủ doanh nghiệp cho quyền tự chuyển tiền từ ví sang tài khoản, giờ nào cũng được.</p>
+    <p class="lead">Không còn cảnh nhắn tin chờ người nạp hộ. Người được chủ doanh nghiệp phân quyền tự chuyển tiền từ ví sang tài khoản, giờ nào cũng được.</p>
     <ul class="checks"><li>Nạp bằng mã QR, ngân hàng báo có là ví cộng tiền</li><li>Bật tự nạp lại: tài khoản sắp cạn thì ví tự chuyển thêm</li><li>Ví sắp hết thì Zalo báo trước, không để quảng cáo đứng</li><li>Tiền chưa chạy rút về tài khoản công ty trong 3 ngày làm việc, không mất phí</li></ul></div>
   <div class="demo" id="demo-vi">
     <div class="dau"><span>Ví ngân sách của anh/chị</span><span class="minh-hoa">Bấm thử</span></div>
@@ -116,17 +119,17 @@
   <ol class="steps">
     <li><h3>Để số Zalo</h3><p class="muted">Cho biết nền tảng, ngân sách tháng, có cần hóa đơn không.</p><p class="t">Bảng phí gửi về Zalo</p></li>
     <li><h3>Gửi giấy tờ</h3><p class="muted">Giấy phép kinh doanh, website hoặc Trang. Mỹ phẩm, thực phẩm chức năng, y tế gửi thêm giấy phép ngành.</p><p class="t">KyteAds xem ngành hàng trước khi nhận</p></li>
-    <li><h3>Ký hợp đồng điện tử</h3><p class="muted">Hợp đồng và phụ lục phí điền sẵn, kế toán đọc trước được. Ký số, không phải gặp.</p><p class="t">Không đặt cọc</p></li>
+    <li><h3>Ký hợp đồng điện tử</h3><p class="muted">Hợp đồng và phụ lục phí điền sẵn, kế toán đọc trước được. Ký số, không cần gặp mặt.</p><p class="t">Không đặt cọc</p></li>
     <li><h3>Nạp ví, chạy</h3><p class="muted">Email của anh/chị được cấp quyền vào tài khoản. Có nhóm Zalo kỹ thuật riêng.</p><p class="t">Quảng cáo lên</p></li>
   </ol>
 </div></section>
 
 <section class="blk trang"><div class="wrap nguoi">
   <div class="nguoi-cot">
-  <figure class="nguoi-anh co-anh"><img src="/assets/anh/hiep-dung-lop-1.jpg" srcset="/assets/anh/hiep-dung-lop-1-720.jpg 480w, /assets/anh/hiep-dung-lop-1.jpg 933w" sizes="(max-width: 900px) 92vw, 300px" width="933" height="1400" alt="Anh Vũ Đăng Hiệp đang đứng lớp giảng về quảng cáo" loading="lazy" decoding="async"><figcaption>Anh Hiệp trên lớp học quảng cáo</figcaption></figure>
+  <figure class="nguoi-anh co-anh"><picture><source type="image/webp" srcset="/assets/anh/hiep-dung-lop-1-720.webp 480w, /assets/anh/hiep-dung-lop-1.webp 933w" sizes="(max-width: 900px) 92vw, 300px"><img src="/assets/anh/hiep-dung-lop-1.jpg" srcset="/assets/anh/hiep-dung-lop-1-720.jpg 480w, /assets/anh/hiep-dung-lop-1.jpg 933w" sizes="(max-width: 900px) 92vw, 300px" width="933" height="1400" alt="Anh Vũ Đăng Hiệp đang đứng lớp giảng về quảng cáo" loading="lazy" decoding="async"></picture><figcaption>Anh Hiệp trên lớp học quảng cáo</figcaption></figure>
   <div class="anh-doi">
-    <figure class="a-ireland"><img src="/assets/anh/hiep-google-ireland.jpg" srcset="/assets/anh/hiep-google-ireland-720.jpg 634w, /assets/anh/hiep-google-ireland.jpg 1127w" sizes="(max-width: 900px) 46vw, 150px" width="1127" height="1280" alt="Anh Vũ Đăng Hiệp đứng trước bản đồ thế giới ở văn phòng Google Ireland" loading="lazy" decoding="async"><figcaption>Google Ireland</figcaption></figure>
-    <figure class="a-japan"><img src="/assets/anh/hiep-pes26-google-japan.jpg" srcset="/assets/anh/hiep-pes26-google-japan-720.jpg 720w, /assets/anh/hiep-pes26-google-japan.jpg 1400w" sizes="(max-width: 900px) 46vw, 150px" width="1400" height="933" alt="Anh Vũ Đăng Hiệp cầm áo sự kiện PES26 Connect của Google tại Nhật Bản" loading="lazy" decoding="async"><figcaption>Google Japan 2026</figcaption></figure>
+    <figure class="a-ireland"><picture><source type="image/webp" srcset="/assets/anh/hiep-google-ireland-720.webp 634w, /assets/anh/hiep-google-ireland.webp 1127w" sizes="(max-width: 900px) 46vw, 150px"><img src="/assets/anh/hiep-google-ireland.jpg" srcset="/assets/anh/hiep-google-ireland-720.jpg 634w, /assets/anh/hiep-google-ireland.jpg 1127w" sizes="(max-width: 900px) 46vw, 150px" width="1127" height="1280" alt="Anh Vũ Đăng Hiệp đứng trước bản đồ thế giới ở văn phòng Google Ireland" loading="lazy" decoding="async"></picture><figcaption>Google Ireland</figcaption></figure>
+    <figure class="a-japan"><picture><source type="image/webp" srcset="/assets/anh/hiep-pes26-google-japan-720.webp 720w, /assets/anh/hiep-pes26-google-japan.webp 1400w" sizes="(max-width: 900px) 46vw, 150px"><img src="/assets/anh/hiep-pes26-google-japan.jpg" srcset="/assets/anh/hiep-pes26-google-japan-720.jpg 720w, /assets/anh/hiep-pes26-google-japan.jpg 1400w" sizes="(max-width: 900px) 46vw, 150px" width="1400" height="933" alt="Anh Vũ Đăng Hiệp cầm áo sự kiện PES26 Connect của Google tại Nhật Bản" loading="lazy" decoding="async"></picture><figcaption>Google Japan 2026</figcaption></figure>
   </div>
 </div>
   <div style="display:grid;gap:16px">
@@ -171,17 +174,16 @@
 </form></div></div></section></main>
 <footer><div class="wrap">
   <div class="fgrid">
-    <div style="display:grid;gap:14px"><img src="/assets/kyteads-logo-trang.svg" alt="KyteAds" width="230" height="55" style="width:230px">
+    <div style="display:grid;gap:14px"><img src="/assets/kyteads-logo-trang.svg" alt="KyteAds" width="230" height="55" style="width:230px" loading="lazy" decoding="async">
       <p>Tài khoản quảng cáo Google, Facebook, TikTok cho doanh nghiệp. Một hợp đồng, một hóa đơn, nạp tiền lúc nào cũng được.</p></div>
     <div><h4>Tài khoản quảng cáo</h4><ul><li><a href="/thue-tai-khoan-google-ads/">Thuê tài khoản Google Ads</a></li><li><a href="/thue-tai-khoan-quang-cao-facebook/">Thuê tài khoản Facebook</a></li><li><a href="/thue-tai-khoan-tiktok-ads/">Thuê tài khoản TikTok</a></li><li><a href="/bang-phi/">Bảng phí &amp; máy tính</a></li></ul></div>
     <div><h4>Dịch vụ</h4><ul><li><a href="/dich-vu/#chay">Chạy quảng cáo trọn gói</a></li><li><a href="/dich-vu/#web">Website &amp; landing page</a></li><li><a href="/dich-vu/#crm">CRM cho doanh nghiệp</a></li><li><a href="/dao-tao/">Đào tạo</a></li><li><a href="/kien-thuc/">Kiến thức quảng cáo</a></li></ul></div>
-    <div><h4>KyteAds</h4><ul><li><a href="/gioi-thieu/">Về KyteAds</a></li><li><a href="/lien-he/">Liên hệ</a></li><li>Hotline: [cập nhật]</li><li>Email: [cập nhật]</li></ul></div>
+    <div><h4>KyteAds</h4><ul><li><a href="/gioi-thieu/">Về KyteAds</a></li><li><a href="/lien-he/">Liên hệ</a></li><li>Hotline: đang cập nhật</li><li>Email: đang cập nhật</li></ul></div>
   </div>
-  <div class="legal">© 2026 Công ty TNHH Công nghệ KyteAds (đang đăng ký). MST: [cập nhật]. Địa chỉ: [cập nhật]. Người đại diện: [cập nhật].<br>
+  <div class="legal">© 2026 Công ty TNHH Công nghệ KyteAds (đang đăng ký). MST, địa chỉ và người đại diện sẽ cập nhật khi có giấy đăng ký doanh nghiệp.<br>
   Google Ads, Facebook, Meta, TikTok là nhãn hiệu của chủ sở hữu tương ứng. KyteAds là đơn vị cung cấp dịch vụ độc lập, không phải trang hỗ trợ chính thức của các nền tảng.</div>
 </div></footer>
 <nav class="mbar" aria-label="Liên hệ nhanh"><a href="/lien-he/">Gọi</a><a class="z" href="/lien-he/">Nhắn Zalo</a><a href="/bang-phi/">Bảng phí</a></nav>
-<script src="/assets/site.js" defer></script>
-<script src="/assets/hieu-ung.js" defer></script>
+<script src="/assets/kyteads.js?v=61cdc690" defer></script>
 </body>
 </html>
