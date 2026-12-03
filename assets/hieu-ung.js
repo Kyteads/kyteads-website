@@ -43,7 +43,7 @@
     '.head', '.nen-tang .hang', '.card', '.steps li', '.moc li', '.dv-list li', '.faq details',
     '.tbl', '.demo', '.calc', '.cta-band', '.post', '.answer', '.expert', '.trich', '.nguoi-anh',
     '.checks li', '.prose > h2', '.prose > .note', '.prose > .proof', '.anh-bai', '.chips',
-    '.anh-that figure', '.anh-lop figure'
+    '.anh-that figure', '.anh-lop figure', '.anh-doi figure'
   ].join(',');
   var ds = [];
   doc.querySelectorAll(CHON).forEach(function (el) {
@@ -57,7 +57,7 @@
       var i = 0, s = el.previousElementSibling;
       while (s) { if (s.classList.contains('hu')) i++; s = s.previousElementSibling; }
       el.classList.add('hu');
-      if (el.matches('.cta-band, .demo, .calc, .anh-that figure, .anh-lop figure')) el.classList.add('hu-zoom');
+      if (el.matches('.cta-band, .demo, .calc, .anh-that figure, .anh-lop figure, .anh-doi figure')) el.classList.add('hu-zoom');
       if (el.matches('.nguoi-anh')) el.classList.add('hu-trai');
       if (i) el.style.setProperty('--tre-hu', Math.min(i * 0.12, 0.6) + 's');
     });
@@ -165,7 +165,7 @@
   }
 
   // ---------- 6. Bấm ảnh để xem lớn ----------
-  doc.querySelectorAll('.anh-that figure, .anh-lop figure, .nguoi-anh.co-anh').forEach(function (f) {
+  doc.querySelectorAll('.anh-that figure, .anh-lop figure, .anh-doi figure, .nguoi-anh.co-anh').forEach(function (f) {
     var img = f.querySelector('img'); if (!img) return;
     f.classList.add('co-xem-lon');
     img.addEventListener('click', function () {
